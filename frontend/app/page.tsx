@@ -27,7 +27,7 @@ export default async function Home() {
     getPublicSiteSettings(),
     safeFetchFresh<{ _id: string; title?: string; category: string; imageUrl: string }[]>(
       `*[_type in ["project", "gallery"] && (status == "published" || _type == "gallery") && (defined(image.asset->url) || defined(mainImage.asset->url))]
-        | order(_createdAt desc)[0...16] {
+        | order(_createdAt desc)[0...100] {
           _id,
           title,
           category,
