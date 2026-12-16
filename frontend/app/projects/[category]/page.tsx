@@ -52,8 +52,7 @@ export default async function FullGalleryPage(props: { params: Promise<{ categor
     }
   `, [], { values: sanityCategoryValues[category.slug] ?? [] })]);
   
-  const fallbackList = defaultGalleryImages[category.slug] || [];
-  const images = sanityImages.length > 0 ? sanityImages : fallbackList;
+  const images = sanityImages;
 
   const isFence = category.slug === "fences";
   const categoryTitle = isFence ? settings.fencesTitle || category.title : category.title;
